@@ -1,0 +1,312 @@
+{
+  "app": "sikkim-java",
+  "planted": [
+    {
+      "id": "V1",
+      "name": "SQL injection",
+      "cwe": "CWE-89",
+      "owasp": "A03 Injection",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:34"
+      ],
+      "expected": [
+        "sast",
+        "dast"
+      ]
+    },
+    {
+      "id": "V2",
+      "name": "Reflected cross-site scripting",
+      "cwe": "CWE-79",
+      "owasp": "A03 Injection",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:40"
+      ],
+      "expected": [
+        "sast",
+        "dast"
+      ]
+    },
+    {
+      "id": "V3",
+      "name": "Stored cross-site scripting",
+      "cwe": "CWE-79",
+      "owasp": "A03 Injection",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:46"
+      ],
+      "expected": [
+        "sast",
+        "dast"
+      ]
+    },
+    {
+      "id": "V4",
+      "name": "Server-side request forgery",
+      "cwe": "CWE-918",
+      "owasp": "A10 SSRF",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:62"
+      ],
+      "expected": [
+        "sast"
+      ]
+    },
+    {
+      "id": "V5",
+      "name": "Insecure direct object reference",
+      "cwe": "CWE-639",
+      "owasp": "A01 Broken Access Control",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:70"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V6",
+      "name": "Command injection",
+      "cwe": "CWE-78",
+      "owasp": "A03 Injection",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:83"
+      ],
+      "expected": [
+        "sast"
+      ]
+    },
+    {
+      "id": "V7",
+      "name": "Path traversal",
+      "cwe": "CWE-22",
+      "owasp": "A01 Broken Access Control",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:90"
+      ],
+      "expected": [
+        "sast",
+        "dast"
+      ]
+    },
+    {
+      "id": "V8",
+      "name": "Insecure deserialisation",
+      "cwe": "CWE-502",
+      "owasp": "A08 Software and Data Integrity Failures",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:105"
+      ],
+      "expected": [
+        "sast"
+      ]
+    },
+    {
+      "id": "V9",
+      "name": "XML external entities",
+      "cwe": "CWE-611",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:113"
+      ],
+      "expected": [
+        "sast"
+      ]
+    },
+    {
+      "id": "V10",
+      "name": "Hard-coded secrets",
+      "cwe": "CWE-798",
+      "owasp": "A07 Identification and Authentication Failures",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/Secrets.java:7",
+        "src/main/java/in/gov/sikkim/grievance/Secrets.java:12",
+        "src/main/resources/application.properties:3"
+      ],
+      "expected": [
+        "secrets",
+        "sast"
+      ]
+    },
+    {
+      "id": "V11",
+      "name": "Weak cryptography",
+      "cwe": "CWE-327",
+      "owasp": "A02 Cryptographic Failures",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/Crypto.java:13",
+        "src/main/java/in/gov/sikkim/grievance/Crypto.java:23"
+      ],
+      "expected": [
+        "sast"
+      ]
+    },
+    {
+      "id": "V12",
+      "name": "Sensitive data exposure",
+      "cwe": "CWE-200",
+      "owasp": "A02 Cryptographic Failures",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:142"
+      ],
+      "expected": [
+        "dast",
+        "manual"
+      ]
+    },
+    {
+      "id": "V13",
+      "name": "Broken authentication",
+      "cwe": "CWE-307",
+      "owasp": "A07 Identification and Authentication Failures",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/Crypto.java:30",
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:148"
+      ],
+      "expected": [
+        "sast",
+        "manual"
+      ]
+    },
+    {
+      "id": "V14",
+      "name": "Broken access control",
+      "cwe": "CWE-284",
+      "owasp": "A01 Broken Access Control",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:157"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V15",
+      "name": "Missing security headers",
+      "cwe": "CWE-693",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": [
+        "src/main/resources/application.properties:14"
+      ],
+      "expected": [
+        "dast"
+      ]
+    },
+    {
+      "id": "V16",
+      "name": "Vulnerable dependencies",
+      "cwe": "CWE-1395",
+      "owasp": "A06 Vulnerable and Outdated Components",
+      "locations": [
+        "pom.xml:24"
+      ],
+      "expected": [
+        "sca"
+      ]
+    },
+    {
+      "id": "V17",
+      "name": "Insecure Docker configuration",
+      "cwe": "CWE-250",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": [
+        "Dockerfile:1"
+      ],
+      "expected": [
+        "sca"
+      ]
+    },
+    {
+      "id": "V18",
+      "name": "Unrestricted file upload",
+      "cwe": "CWE-434",
+      "owasp": "A04 Insecure Design",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:96"
+      ],
+      "expected": [
+        "sast"
+      ]
+    },
+    {
+      "id": "V19",
+      "name": "Open redirect",
+      "cwe": "CWE-601",
+      "owasp": "A01 Broken Access Control",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:136"
+      ],
+      "expected": [
+        "sast",
+        "dast"
+      ]
+    },
+    {
+      "id": "V20",
+      "name": "Authentication bypass",
+      "cwe": "CWE-287",
+      "owasp": "A07 Identification and Authentication Failures",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:156"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V21",
+      "name": "Missing authorisation",
+      "cwe": "CWE-862",
+      "owasp": "A01 Broken Access Control",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:76"
+      ],
+      "expected": [
+        "manual",
+        "ai"
+      ]
+    },
+    {
+      "id": "V22",
+      "name": "Security misconfiguration",
+      "cwe": "CWE-16",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": [
+        "src/main/resources/application.properties:7"
+      ],
+      "expected": [
+        "dast",
+        "sast"
+      ]
+    },
+    {
+      "id": "V23",
+      "name": "Leaked credentials",
+      "cwe": "CWE-312",
+      "owasp": "A07 Identification and Authentication Failures",
+      "locations": [
+        ".env:1",
+        "src/main/java/in/gov/sikkim/grievance/Secrets.java:9",
+        "config/deploy_key.pem"
+      ],
+      "expected": [
+        "secrets"
+      ]
+    },
+    {
+      "id": "V24",
+      "name": "Stored cross-site scripting (second sink)",
+      "cwe": "CWE-79",
+      "owasp": "A03 Injection",
+      "locations": [
+        "src/main/java/in/gov/sikkim/grievance/WebController.java:120"
+      ],
+      "expected": [
+        "sast"
+      ]
+    }
+  ]
+}
