@@ -100,7 +100,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       - run: mvn -B -q package -DskipTests
-        if: env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != '
+        if: env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != ''
       - uses: SonarSource/sonarqube-scan-action@v4
         if: env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != ''
         with:
