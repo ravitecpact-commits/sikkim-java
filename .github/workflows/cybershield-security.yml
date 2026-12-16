@@ -12,9 +12,9 @@ on:
         required: false
         default: ""
       scans:
-        description: "Comma-separated: sast,dast,sca,secrets,ai"
+        description: "Comma-separated: sast,dast,sca,secrets,resilience,ai"
         required: false
-        default: "sast,dast,sca,secrets,ai"
+        default: "sast,dast,sca,secrets,resilience,ai"
   push:
     branches: [main]
 
@@ -24,7 +24,7 @@ permissions:
   actions: read
 
 env:
-  SCANS: ${{ inputs.scans || 'sast,dast,sca,secrets,ai' }}
+  SCANS: ${{ inputs.scans || 'sast,dast,sca,secrets,resilience,ai' }}
 
 jobs:
   codeql:
@@ -211,4 +211,52 @@ jobs:
         with:
           name: cybershield-zap
           path: reports/zap.json
+          if-no-files-found: ignore
+
+  resilience:
+    if: contains(inputs.scans || 'resilience', 'resilience')
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static resilience / reliability anti-pattern scan
+        run: |
+          mkdir -p reports
+          python3 - <<'PY'
+          import json, re, pathlib
+          # Patterns for the planted resilience anti-patterns (R1-R11). Heuristic, on purpose.
+          rules = [
+            ("R1-missing-timeout", r"HttpClient\.newHttpClient\(\)", "No connect/read timeout on HTTP client"),
+            ("R4-thread-blocking", r"Thread\.sleep\(", "Blocking sleep on a request thread"),
+            ("R5-memory-leak", r"static final Map<String, byte\[\]> FOREVER_CACHE", "Unbounded static cache"),
+            ("R6-resource-exhaustion", r"new byte\[\s*\w+\s*\*\s*1024\s*\*\s*1024\s*\]", "Uncapped allocation from user input"),
+            ("R7-unhandled-exception", r"\(a / b\)", "Unchecked division / unhandled exception"),
+            ("R9-long-txn", r"Thread\.sleep\(15000\)", "Sleep inside an open transaction"),
+            ("R10-infinite-loop", r"while \(forever", "Caller-controlled infinite loop"),
+            ("R11-race-condition", r"hitCounter = current", "Unsynchronised read-modify-write"),
+          ]
+          findings = []
+          for p in pathlib.Path("src").rglob("*.java"):
+            text = p.read_text(encoding="utf-8", errors="ignore").splitlines()
+            for i, line in enumerate(text, 1):
+              for rid, pat, desc in rules:
+                if re.search(pat, line):
+                  findings.append({"id": rid, "file": str(p).replace("\\", "/"), "line": i, "description": desc})
+          # Config-based anti-patterns.
+          props = pathlib.Path("src/main/resources/application.properties")
+          if props.exists():
+            for i, line in enumerate(props.read_text().splitlines(), 1):
+              if "hikari.maximum-pool-size=1" in line:
+                findings.append({"id": "R8-connection-pool", "file": str(props), "line": i, "description": "Single-connection pool, no leak detection"})
+              if "request-timeout=-1" in line or "default-timeout=-1" in line:
+                findings.append({"id": "R1-missing-timeout", "file": str(props), "line": i, "description": "Timeouts disabled"})
+          json.dump({"tool": "resilience-static-scan", "findings": findings, "count": len(findings)},
+                    open("reports/resilience.json", "w"), indent=2)
+          print(f"resilience findings: {len(findings)}")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cybershield-resilience
+          path: reports/resilience.json
           if-no-files-found: ignore

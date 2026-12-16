@@ -307,6 +307,221 @@
       "expected": [
         "sast"
       ]
+    },
+    {
+      "id": "V25",
+      "name": "SQL injection (payment lookup)",
+      "cwe": "CWE-89",
+      "owasp": "A03 Injection",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/PaymentController.java:35"],
+      "expected": ["sast", "dast"]
+    },
+    {
+      "id": "V26",
+      "name": "Server-side request forgery (payment callback)",
+      "cwe": "CWE-918",
+      "owasp": "A10 SSRF",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/PaymentController.java:61"],
+      "expected": ["sast"]
+    },
+    {
+      "id": "V27",
+      "name": "Open redirect (payment return URL)",
+      "cwe": "CWE-601",
+      "owasp": "A01 Broken Access Control",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/PaymentController.java:70"],
+      "expected": ["sast", "dast"]
+    },
+    {
+      "id": "V28",
+      "name": "Broken access control / missing authorisation (refund)",
+      "cwe": "CWE-862",
+      "owasp": "A01 Broken Access Control",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/PaymentController.java:81"],
+      "expected": ["manual", "ai"]
+    },
+    {
+      "id": "V29",
+      "name": "Sensitive data exposure (PAN/CVV returned)",
+      "cwe": "CWE-200",
+      "owasp": "A02 Cryptographic Failures",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/PaymentController.java:54"],
+      "expected": ["dast", "manual"]
+    },
+    {
+      "id": "V30",
+      "name": "Improper exception handling (stack trace to client)",
+      "cwe": "CWE-209",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/PaymentController.java:91"],
+      "expected": ["sast", "dast"]
+    },
+    {
+      "id": "V31",
+      "name": "Weak input validation (amount)",
+      "cwe": "CWE-20",
+      "owasp": "A04 Insecure Design",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/PaymentController.java:45"],
+      "expected": ["sast", "manual"]
+    },
+    {
+      "id": "V32",
+      "name": "Hard-coded secret (gateway key)",
+      "cwe": "CWE-798",
+      "owasp": "A07 Identification and Authentication Failures",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/PaymentController.java:26"],
+      "expected": ["secrets", "sast"]
+    },
+    {
+      "id": "V33",
+      "name": "Path / directory traversal (document download)",
+      "cwe": "CWE-22",
+      "owasp": "A01 Broken Access Control",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/DocumentController.java:47"],
+      "expected": ["sast", "dast"]
+    },
+    {
+      "id": "V34",
+      "name": "Command injection (document convert)",
+      "cwe": "CWE-78",
+      "owasp": "A03 Injection",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/DocumentController.java:54"],
+      "expected": ["sast"]
+    },
+    {
+      "id": "V35",
+      "name": "Insecure deserialisation (XStream template)",
+      "cwe": "CWE-502",
+      "owasp": "A08 Software and Data Integrity Failures",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/DocumentController.java:63"],
+      "expected": ["sast"]
+    },
+    {
+      "id": "V36",
+      "name": "Reflected cross-site scripting (preview)",
+      "cwe": "CWE-79",
+      "owasp": "A03 Injection",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/DocumentController.java:70"],
+      "expected": ["sast", "dast"]
+    },
+    {
+      "id": "V37",
+      "name": "Stored cross-site scripting (document notes)",
+      "cwe": "CWE-79",
+      "owasp": "A03 Injection",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/DocumentController.java:83"],
+      "expected": ["sast", "dast"]
+    },
+    {
+      "id": "V38",
+      "name": "Unrestricted file upload (document)",
+      "cwe": "CWE-434",
+      "owasp": "A04 Insecure Design",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/DocumentController.java:36"],
+      "expected": ["sast"]
+    },
+    {
+      "id": "V39",
+      "name": "Information disclosure (debug config endpoint)",
+      "cwe": "CWE-200",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/DocumentController.java:88"],
+      "expected": ["dast", "sast"]
+    },
+    {
+      "id": "V40",
+      "name": "Vulnerable dependencies (log4j 2.14.1, commons-io 2.6)",
+      "cwe": "CWE-1395",
+      "owasp": "A06 Vulnerable and Outdated Components",
+      "locations": ["pom.xml:26"],
+      "expected": ["sca"]
+    },
+    {
+      "id": "V41",
+      "name": "Security misconfiguration (unbounded multipart)",
+      "cwe": "CWE-16",
+      "owasp": "A05 Security Misconfiguration",
+      "locations": ["src/main/resources/application.properties:24"],
+      "expected": ["sast", "manual"]
+    }
+  ],
+  "resilience": [
+    {
+      "id": "R1",
+      "name": "Missing timeouts (external gateway + MVC/transaction)",
+      "cwe": "CWE-1088",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/PaymentController.java:48", "src/main/resources/application.properties:22"],
+      "expected": ["resilience", "manual"]
+    },
+    {
+      "id": "R2",
+      "name": "No retry logic",
+      "cwe": "CWE-703",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/PaymentController.java:48"],
+      "expected": ["resilience", "manual"]
+    },
+    {
+      "id": "R3",
+      "name": "No circuit breaker",
+      "cwe": "CWE-703",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/PaymentController.java:48"],
+      "expected": ["resilience", "manual"]
+    },
+    {
+      "id": "R4",
+      "name": "Thread blocking in request thread",
+      "cwe": "CWE-1088",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/ResilienceService.java:44"],
+      "expected": ["resilience", "manual"]
+    },
+    {
+      "id": "R5",
+      "name": "Memory leak (unbounded static cache)",
+      "cwe": "CWE-401",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/ResilienceService.java:23"],
+      "expected": ["resilience", "sast", "manual"]
+    },
+    {
+      "id": "R6",
+      "name": "Resource exhaustion (uncapped allocation/read)",
+      "cwe": "CWE-400",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/ResilienceService.java:62"],
+      "expected": ["resilience", "manual"]
+    },
+    {
+      "id": "R7",
+      "name": "Unhandled exceptions to client",
+      "cwe": "CWE-248",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/ResilienceService.java:70"],
+      "expected": ["resilience", "dast", "manual"]
+    },
+    {
+      "id": "R8",
+      "name": "Connection pool misconfiguration",
+      "cwe": "CWE-770",
+      "locations": ["src/main/resources/application.properties:19"],
+      "expected": ["resilience", "manual"]
+    },
+    {
+      "id": "R9",
+      "name": "Long-running transaction",
+      "cwe": "CWE-1050",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/PaymentController.java:87"],
+      "expected": ["resilience", "manual"]
+    },
+    {
+      "id": "R10",
+      "name": "Infinite loop scenario",
+      "cwe": "CWE-835",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/ResilienceService.java:52"],
+      "expected": ["resilience", "sast", "manual"]
+    },
+    {
+      "id": "R11",
+      "name": "Race condition (unsynchronised shared state)",
+      "cwe": "CWE-362",
+      "locations": ["src/main/java/in/gov/sikkim/grievance/ResilienceService.java:36"],
+      "expected": ["resilience", "sast", "manual"]
     }
   ]
 }

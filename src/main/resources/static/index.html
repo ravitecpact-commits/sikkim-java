@@ -3,4 +3,12 @@
 <p>Synthetic data. For CyberShield scanner testing only.</p>
 <form action="/search"><input name="q"><button>Search</button></form>
 <form action="/hello"><input name="name"><button>Greet</button></form>
-<a href="/redirect?next=/">Home</a> <a href="/api/grievances/1">Grievance 1</a></body></html>
+<a href="/redirect?next=/">Home</a> <a href="/api/grievances/1">Grievance 1</a>
+<hr><h2>Payments API (TEST)</h2>
+<form action="/api/payments/lookup"><input name="ref" placeholder="txn ref"><button>Lookup payment</button></form>
+<form action="/api/payments/return"><input name="returnUrl" value="/"><button>Return</button></form>
+<a href="/api/payments/all">All payments</a>
+<hr><h2>Documents API (TEST)</h2>
+<form action="/api/documents/preview"><input name="title" placeholder="title"><input name="watermark" value="DRAFT"><button>Preview</button></form>
+<form action="/api/documents/download"><input name="filename" placeholder="filename"><button>Download</button></form>
+<a href="/api/documents/debug/config">Debug config</a> <a href="/api/documents/all">All documents</a></body></html>
